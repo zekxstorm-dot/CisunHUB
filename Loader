@@ -362,7 +362,9 @@ findCodeUI=function()
     local box,btn=nil,nil
     for _,obj in ipairs(LocalPlayer.PlayerGui:GetDescendants()) do
         if obj:IsA("TextBox") and not box then
-            if (obj.PlaceholderText or ""):lower():find("code") then box=obj end
+            local ph=(obj.PlaceholderText or ""):lower()
+local tx=(obj.Text or ""):lower()
+if ph:find("code") or ph:find("here") or tx:find("code") or ph=="" then box=obj end
         end
         if (obj:IsA("TextButton") or obj:IsA("GuiButton")) and not btn then
             local tx=(obj.Text or ""):lower()
