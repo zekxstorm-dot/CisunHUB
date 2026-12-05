@@ -1,15 +1,11 @@
 --[[
-    EclipseHub | FULL BUILD v2.8 FINAL — T1KONE
+    EclipseHub | FULL BUILD v2.8.1 — T1KONE
     Game: Steal a Brainrot
 
-    v2.8 FINAL:
-    - Reminder card: status panel Codes realtime
-    - UI Submit primary (ketik karakter per karakter)
-    - Remote backup SEKALI — ban fix
-    - Direct code: "USE CODE XXXXX" langsung submit
-    - Part collector: 2-3 bagian + numeric fix
-    - Auto Detect Parts dari info admin
-    - Admin Abuse DIHAPUS PERMANEN
+    v2.8.1:
+    - Fix: Panel "Code Here..." terdeteksi dengan benar
+    - Reminder jadi hijau kalau panel sudah buka
+    - Semua fitur v2.8 tetap
     - Hotkey: RightShift = hide/show
 ]]
 
@@ -160,7 +156,7 @@ local Disc=new("Frame",{Position=UDim2.fromOffset(1,1),Size=UDim2.fromOffset(28,
 new("UIGradient",{Color=ColorSequence.new(Theme.Gold,Theme.Accent),Rotation=45,Parent=Disc})
 local DiscCover=new("Frame",{Position=UDim2.fromOffset(8,2),Size=UDim2.fromOffset(26,26),BackgroundColor3=Theme.Panel,BorderSizePixel=0,ZIndex=2,Parent=Logo},{corner(13)})
 new("TextLabel",{Position=UDim2.fromOffset(54,5),Size=UDim2.fromOffset(200,20),BackgroundTransparency=1,Text="EclipseHub",TextColor3=Theme.Text,TextSize=16,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
-new("TextLabel",{Position=UDim2.fromOffset(54,24),Size=UDim2.fromOffset(200,14),BackgroundTransparency=1,Text="Steal a Brainrot — v2.8",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
+new("TextLabel",{Position=UDim2.fromOffset(54,24),Size=UDim2.fromOffset(200,14),BackgroundTransparency=1,Text="Steal a Brainrot — v2.8.1",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
 
 local function headerBtn(text,xOff,hoverColor)
     local b=new("TextButton",{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,xOff,0.5,0),Size=UDim2.fromOffset(26,26),BackgroundColor3=Theme.Card,Text=text,TextColor3=Theme.Sub,TextSize=14,Font=Enum.Font.GothamBold,AutoButtonColor=false,Parent=Header},{corner(8),stroke(Theme.Stroke,1)})
@@ -183,7 +179,7 @@ local SIDE_W=100
 local Sidebar=new("Frame",{Size=UDim2.new(0,SIDE_W,1,0),BackgroundColor3=Theme.Side,BorderSizePixel=0,Parent=Body})
 new("Frame",{Position=UDim2.new(1,-1,0,0),Size=UDim2.new(0,1,1,0),BackgroundColor3=Theme.Stroke,BorderSizePixel=0,Parent=Sidebar})
 local TabList=new("Frame",{Position=UDim2.fromOffset(10,12),Size=UDim2.new(1,-20,1,-48),BackgroundTransparency=1,Parent=Sidebar},{new("UIListLayout",{Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder})})
-new("TextLabel",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-10),Size=UDim2.new(1,-20,0,14),BackgroundTransparency=1,Text="EclipseHub v2.8",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Sidebar})
+new("TextLabel",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-10),Size=UDim2.new(1,-20,0,14),BackgroundTransparency=1,Text="EclipseHub v2.8.1",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Sidebar})
 local Pages=new("Frame",{Position=UDim2.fromOffset(SIDE_W+12,12),Size=UDim2.new(1,-(SIDE_W+24),1,-24),BackgroundTransparency=1,Parent=Body})
 local TabButtons,PageFrames,currentTab={},{},nil
 
@@ -214,7 +210,6 @@ addTab("Redeemer",1) addTab("Console",2) addTab("About",3)
 local MainPage=new("ScrollingFrame",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=Theme.Accent,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,Visible=false,Parent=Pages},{new("UIListLayout",{Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder}),new("UIPadding",{PaddingRight=UDim.new(0,6)})})
 PageFrames["Redeemer"]=MainPage
 
--- Stats
 local StatsRow=new("Frame",{Size=UDim2.new(1,0,0,46),BackgroundTransparency=1,LayoutOrder=1,Parent=MainPage})
 local function statCard(xScale,xOff,label,valueColor)
     local c=new("Frame",{Position=UDim2.new(xScale,xOff,0,0),Size=UDim2.new(0.5,-4,1,0),BackgroundColor3=Theme.Card,BorderSizePixel=0,Parent=StatsRow},{corner(10),stroke(Theme.Stroke,1)})
@@ -225,18 +220,15 @@ local CapturedValue=statCard(0,0,"CODES CAPTURED",Theme.AccentSoft)
 local RedeemedValue=statCard(0.5,4,"CODES REDEEMED",Theme.Good)
 setStats=function() CapturedValue.Text=tostring(State.captured) RedeemedValue.Text=tostring(State.redeemed) end
 
--- Part Collector Status
 local PartCard=new("Frame",{Size=UDim2.new(1,0,0,52),BackgroundColor3=Theme.Card,BorderSizePixel=0,LayoutOrder=2,Parent=MainPage},{corner(10),stroke(Theme.Stroke,1)})
 new("TextLabel",{Position=UDim2.fromOffset(14,6),Size=UDim2.new(1,-28,0,16),BackgroundTransparency=1,Text="PART COLLECTOR",TextColor3=Theme.Sub,TextSize=9,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=PartCard})
 local PartStatus=new("TextLabel",{Position=UDim2.fromOffset(14,20),Size=UDim2.new(1,-28,0,24),BackgroundTransparency=1,Text="Waiting...",TextColor3=Theme.Text,TextSize=12,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,Parent=PartCard})
 
--- Reminder Card — status panel Codes
 ReminderCard=new("Frame",{Size=UDim2.new(1,0,0,46),BackgroundColor3=Color3.fromRGB(40,25,10),BorderSizePixel=0,LayoutOrder=3,Parent=MainPage},{corner(10),new("UIStroke",{Color=Theme.Gold,Thickness=1.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border})})
 new("TextLabel",{Position=UDim2.fromOffset(12,0),Size=UDim2.fromOffset(30,46),BackgroundTransparency=1,Text="⚠️",TextSize=18,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Center,Parent=ReminderCard})
 ReminderText=new("TextLabel",{Position=UDim2.fromOffset(44,6),Size=UDim2.new(1,-56,0,16),BackgroundTransparency=1,Text="Buka panel CODES sebelum event!",TextColor3=Theme.Gold,TextSize=11,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=ReminderCard})
 PanelStatus=new("TextLabel",{Position=UDim2.fromOffset(44,24),Size=UDim2.new(1,-56,0,16),BackgroundTransparency=1,Text="Panel: BELUM DIBUKA ❌",TextColor3=Theme.Bad,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=ReminderCard})
 
--- Toggles
 local ToggleCard=new("Frame",{Size=UDim2.new(1,0,0,152),BackgroundColor3=Theme.Card,BorderSizePixel=0,LayoutOrder=4,Parent=MainPage},{corner(10),stroke(Theme.Stroke,1),new("UIListLayout",{SortOrder=Enum.SortOrder.LayoutOrder}),new("UIPadding",{PaddingTop=UDim.new(0,4),PaddingBottom=UDim.new(0,4),PaddingLeft=UDim.new(0,4),PaddingRight=UDim.new(0,4)})})
 
 local function toggleRow(order,label,desc,default,callback)
@@ -261,7 +253,6 @@ toggleRow(2,"Auto Submit","Submit otomatis setelah capture",State.autoSubmit,fun
 toggleRow(3,"Auto Detect Parts","Detect jumlah parts dari info admin",State.autoDetect,function(v) State.autoDetect=v Config.autoDetect=v saveConfig() pushLog(v and "Auto Detect ON" or "Manual override aktif",v and Theme.Good or Theme.Gold) end)
 toggleRow(4,"Retype Invalid","Re-submit kalau code ditolak",State.retype,function(v) State.retype=v Config.retype=v saveConfig() end)
 
--- Stepper
 local StepCard=new("Frame",{Size=UDim2.new(1,0,0,56),BackgroundColor3=Theme.Card,BorderSizePixel=0,LayoutOrder=5,Parent=MainPage},{corner(10),stroke(Theme.Stroke,1)})
 new("TextLabel",{Position=UDim2.fromOffset(14,6),Size=UDim2.new(1,-130,0,16),BackgroundTransparency=1,Text="Manual Parts Override",TextColor3=Theme.Text,TextSize=12,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=StepCard})
 new("TextLabel",{Position=UDim2.fromOffset(14,22),Size=UDim2.new(1,-130,0,28),BackgroundTransparency=1,Text="Aktif kalau Auto Detect OFF\natau override manual",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true,Parent=StepCard})
@@ -308,8 +299,8 @@ local AboutPage=new("Frame",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,
 PageFrames["About"]=AboutPage
 local AboutCard=new("Frame",{Size=UDim2.new(1,0,1,-46),BackgroundColor3=Theme.Card,BorderSizePixel=0,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 new("TextLabel",{Position=UDim2.fromOffset(14,10),Size=UDim2.new(1,-28,0,24),BackgroundTransparency=1,Text="EclipseHub",TextColor3=Theme.Text,TextSize=20,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8 FINAL  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="v2.8 FINAL:\n- Reminder panel status realtime\n- UI ketik karakter per karakter\n- Remote backup SEKALI\n- Direct code: USE CODE XXXXX\n- Part collector 2-3 bagian\n- Numeric part fix (567, dll)\n- Admin Abuse DIHAPUS\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8.1  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="v2.8.1: Fix panel detection\nReminder jadi hijau kalau panel buka\nUI ketik karakter per karakter\nRemote backup SEKALI\nDirect code: USE CODE XXXXX\nPart collector 2-3 bagian\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
 local UnloadBtn=new("TextButton",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,36),BackgroundColor3=Theme.Card,Text="Unload EclipseHub",TextColor3=Theme.Bad,TextSize=12,Font=Enum.Font.GothamBold,AutoButtonColor=false,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 UnloadBtn.MouseEnter:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Bad,TextColor3=Color3.new(1,1,1)}) end)
 UnloadBtn.MouseLeave:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Card,TextColor3=Theme.Bad}) end)
@@ -356,19 +347,45 @@ tween(Window,{GroupTransparency=0},0.35)
 tween(Shadow,{ImageTransparency=0.45},0.5)
 
 ----------------------------------------------------------------
--- CORE: FIND CODE UI
+-- CORE: FIND CODE UI — FIX v2.8.1
+-- Scan semua TextBox, bukan cuma yang PlaceholderText "code"
 ----------------------------------------------------------------
 findCodeUI=function()
     local box,btn=nil,nil
     for _,obj in ipairs(LocalPlayer.PlayerGui:GetDescendants()) do
         if obj:IsA("TextBox") and not box then
             local ph=(obj.PlaceholderText or ""):lower()
-local tx=(obj.Text or ""):lower()
-if ph:find("code") or ph:find("here") or tx:find("code") or ph=="" then box=obj end
+            local tx=(obj.Text or ""):lower()
+            local nm=(obj.Name or ""):lower()
+            -- Fix: tangkap TextBox dengan berbagai kondisi
+            if ph:find("code") or ph:find("here")
+            or tx:find("code") or nm:find("code")
+            or nm:find("input") or nm:find("textbox")
+            or ph=="" then
+                -- Pastikan bukan TextBox milik EclipseHub sendiri
+                local isOurs=false
+                local p=obj.Parent
+                while p do
+                    if p.Name=="EclipseHub" then isOurs=true break end
+                    p=p.Parent
+                end
+                if not isOurs then box=obj end
+            end
         end
         if (obj:IsA("TextButton") or obj:IsA("GuiButton")) and not btn then
             local tx=(obj.Text or ""):lower()
-            if tx:find("submit") or tx:find("redeem") then btn=obj end
+            local nm=(obj.Name or ""):lower()
+            if tx:find("submit") or tx:find("redeem")
+            or nm:find("submit") or nm:find("redeem") then
+                -- Pastikan bukan milik EclipseHub
+                local isOurs=false
+                local p=obj.Parent
+                while p do
+                    if p.Name=="EclipseHub" then isOurs=true break end
+                    p=p.Parent
+                end
+                if not isOurs then btn=obj end
+            end
         end
         if box and btn then break end
     end
@@ -382,7 +399,9 @@ local function autoOpenCodePanel()
         if obj:IsA("TextButton") or obj:IsA("ImageButton") then
             local tx=(obj.Text or ""):lower()
             local nm=obj.Name:lower()
-            if tx:find("kode") or tx:find("code") or nm:find("kode") or nm:find("code") or nm:find("123") then
+            if tx:find("kode") or tx:find("code")
+            or nm:find("kode") or nm:find("code")
+            or nm:find("123") then
                 pcall(function()
                     obj.MouseButton1Click:Fire()
                     obj.MouseButton1Down:Fire()
@@ -428,7 +447,7 @@ local function getRedeemRemote()
 end
 
 ----------------------------------------------------------------
--- CORE: SUBMIT — UI PRIMARY + REMOTE BACKUP SEKALI
+-- CORE: SUBMIT
 ----------------------------------------------------------------
 submitCode=function(code)
     if not code or code=="" then return end
@@ -448,7 +467,6 @@ submitCode=function(code)
                 box.Text=""
                 task.wait(0.08)
             end)
-            -- Ketik karakter per karakter kayak manusia
             for i=1,#code do
                 pcall(function() box.Text=code:sub(1,i) end)
                 task.wait(0.04)
@@ -467,21 +485,18 @@ submitCode=function(code)
                 pushLog("Submit button not found",Theme.Bad)
             end
         else
-            pushLog("Panel belum dibuka — buka dulu!",Theme.Bad)
+            pushLog("Panel belum dibuka!",Theme.Bad)
         end
     end)
 
-    -- BACKUP: Remote fire SEKALI, delay 1.5 detik setelah UI
+    -- BACKUP: Remote SEKALI, delay 1.5 detik
     task.spawn(function()
         task.wait(1.5)
         local remote=getRedeemRemote()
         if remote then
             pcall(function()
-                if remote:IsA("RemoteEvent") then
-                    remote:FireServer(code)
-                else
-                    remote:InvokeServer(code)
-                end
+                if remote:IsA("RemoteEvent") then remote:FireServer(code)
+                else remote:InvokeServer(code) end
             end)
             pushLog("Remote backup: "..code,Theme.Sub)
         end
@@ -628,7 +643,6 @@ local function processText(text,source)
     seenCount=seenCount+1
     task.delay(10,function() seenTexts[key]=nil seenCount=math.max(0,seenCount-1) end)
 
-    -- Auto detect part count
     if State.autoDetect then
         local detected=detectPartCount(clean)
         if detected then
@@ -639,21 +653,18 @@ local function processText(text,source)
         end
     end
 
-    -- Cek direct code dulu: "USE CODE XXXXX"
+    -- Direct code: "USE CODE XXXXX"
     local directCode=extractDirectCode(clean)
     if directCode and not State.seen[directCode] then
         pushLog("Direct code: "..directCode,Theme.Good)
         State.captured=State.captured+1
         setStats()
-        if State.autoSubmit then
-            task.spawn(function() submitCode(directCode) end)
-        end
-        -- Reset collecting kalau ada direct code
+        if State.autoSubmit then task.spawn(function() submitCode(directCode) end) end
         resetParts()
         return
     end
 
-    -- Signal detection
+    -- Signal
     if isCodeSignal(clean) then
         if not State.collecting then
             State.collecting=true
@@ -665,7 +676,7 @@ local function processText(text,source)
         return
     end
 
-    -- Collecting mode: tangkap part
+    -- Part collecting
     if State.collecting then
         local part=extractPart(clean)
         if part then addPart(part) end
@@ -673,7 +684,7 @@ local function processText(text,source)
 end
 
 ----------------------------------------------------------------
--- HOOKS — BILLBOARD CENTER ONLY
+-- HOOKS
 ----------------------------------------------------------------
 local registeredGuis={}
 
@@ -789,7 +800,7 @@ task.spawn(function()
     pushLog(remote and "Remote: "..remote:GetFullName() or "Remote not found",remote and Theme.Good or Theme.Bad)
 end)
 
-pushLog("EclipseHub v2.8 FINAL loaded",Theme.AccentSoft)
-pushLog("UI Submit PRIMARY — aman dari ban",Theme.Good)
-pushLog("Direct code + Part collector ACTIVE",Theme.Good)
-pushLog("Buka panel CODES sebelum event!",Theme.Gold)
+pushLog("EclipseHub v2.8.1 loaded",Theme.AccentSoft)
+pushLog("Fix: Panel detection improved",Theme.Good)
+pushLog("Buka panel CODES — tunggu reminder hijau!",Theme.Gold)
+pushLog("Waiting for admin...",Theme.Sub)
