@@ -1,12 +1,12 @@
 --[[
-    EclipseHub | FULL BUILD v2.8.2 — T1KONE
+    EclipseHub | FULL BUILD v2.8.3 — T1KONE
     Game: Steal a Brainrot
 
-    v2.8.2:
-    - Hardcode path: Shop.Shop.Content.List.Codes.CodeRedeem.TextBox
-    - Reminder fix: hijau kalau panel buka
-    - UI Submit primary + Remote backup SEKALI
-    - Direct code + Part collector
+    v2.8.3:
+    - Fix: Submit button = ImageButton "Buy"
+    - Fix: Path Plush.Frame.CodeRedeem
+    - Activated:Fire() untuk ImageButton
+    - Reminder fix hijau
     - Hotkey: RightShift = hide/show
 ]]
 
@@ -157,7 +157,7 @@ local Disc=new("Frame",{Position=UDim2.fromOffset(1,1),Size=UDim2.fromOffset(28,
 new("UIGradient",{Color=ColorSequence.new(Theme.Gold,Theme.Accent),Rotation=45,Parent=Disc})
 local DiscCover=new("Frame",{Position=UDim2.fromOffset(8,2),Size=UDim2.fromOffset(26,26),BackgroundColor3=Theme.Panel,BorderSizePixel=0,ZIndex=2,Parent=Logo},{corner(13)})
 new("TextLabel",{Position=UDim2.fromOffset(54,5),Size=UDim2.fromOffset(200,20),BackgroundTransparency=1,Text="EclipseHub",TextColor3=Theme.Text,TextSize=16,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
-new("TextLabel",{Position=UDim2.fromOffset(54,24),Size=UDim2.fromOffset(200,14),BackgroundTransparency=1,Text="Steal a Brainrot — v2.8.2",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
+new("TextLabel",{Position=UDim2.fromOffset(54,24),Size=UDim2.fromOffset(200,14),BackgroundTransparency=1,Text="Steal a Brainrot — v2.8.3",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Header})
 
 local function headerBtn(text,xOff,hoverColor)
     local b=new("TextButton",{AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,xOff,0.5,0),Size=UDim2.fromOffset(26,26),BackgroundColor3=Theme.Card,Text=text,TextColor3=Theme.Sub,TextSize=14,Font=Enum.Font.GothamBold,AutoButtonColor=false,Parent=Header},{corner(8),stroke(Theme.Stroke,1)})
@@ -180,7 +180,7 @@ local SIDE_W=100
 local Sidebar=new("Frame",{Size=UDim2.new(0,SIDE_W,1,0),BackgroundColor3=Theme.Side,BorderSizePixel=0,Parent=Body})
 new("Frame",{Position=UDim2.new(1,-1,0,0),Size=UDim2.new(0,1,1,0),BackgroundColor3=Theme.Stroke,BorderSizePixel=0,Parent=Sidebar})
 local TabList=new("Frame",{Position=UDim2.fromOffset(10,12),Size=UDim2.new(1,-20,1,-48),BackgroundTransparency=1,Parent=Sidebar},{new("UIListLayout",{Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder})})
-new("TextLabel",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-10),Size=UDim2.new(1,-20,0,14),BackgroundTransparency=1,Text="EclipseHub v2.8.2",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Sidebar})
+new("TextLabel",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,14,1,-10),Size=UDim2.new(1,-20,0,14),BackgroundTransparency=1,Text="EclipseHub v2.8.3",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,Parent=Sidebar})
 local Pages=new("Frame",{Position=UDim2.fromOffset(SIDE_W+12,12),Size=UDim2.new(1,-(SIDE_W+24),1,-24),BackgroundTransparency=1,Parent=Body})
 local TabButtons,PageFrames,currentTab={},{},nil
 
@@ -300,8 +300,8 @@ local AboutPage=new("Frame",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,
 PageFrames["About"]=AboutPage
 local AboutCard=new("Frame",{Size=UDim2.new(1,0,1,-46),BackgroundColor3=Theme.Card,BorderSizePixel=0,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 new("TextLabel",{Position=UDim2.fromOffset(14,10),Size=UDim2.new(1,-28,0,24),BackgroundTransparency=1,Text="EclipseHub",TextColor3=Theme.Text,TextSize=20,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8.2  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="v2.8.2: Hardcode CodeRedeem path\nShop.Shop.Content.List.Codes\nReminder fix hijau\nUI Submit primary\nRemote backup SEKALI\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8.3  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="v2.8.3: Fix Submit ImageButton Buy\nPlush.Frame.CodeRedeem path\nActivated:Fire() untuk ImageButton\nUI ketik karakter per karakter\nRemote backup SEKALI\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
 local UnloadBtn=new("TextButton",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,36),BackgroundColor3=Theme.Card,Text="Unload EclipseHub",TextColor3=Theme.Bad,TextSize=12,Font=Enum.Font.GothamBold,AutoButtonColor=false,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 UnloadBtn.MouseEnter:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Bad,TextColor3=Color3.new(1,1,1)}) end)
 UnloadBtn.MouseLeave:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Card,TextColor3=Theme.Bad}) end)
@@ -348,80 +348,44 @@ tween(Window,{GroupTransparency=0},0.35)
 tween(Shadow,{ImageTransparency=0.45},0.5)
 
 ----------------------------------------------------------------
--- CORE: FIND CODE UI — HARDCODE v2.8.2
+-- CORE: FIND CODE UI v2.8.3
+-- Hardcode: Plush.Frame.CodeRedeem.TextBox + Buy ImageButton
 ----------------------------------------------------------------
 findCodeUI=function()
     local box,btn=nil,nil
 
-    -- HARDCODE PRIMARY: path spesifik dari debug scan
-    -- Path: PlayerGui.Shop.Shop.Content.List.Codes.CodeRedeem.TextBox
+    -- HARDCODE PRIMARY
     pcall(function()
         local shop=PlayerGui:FindFirstChild("Shop")
-        if shop then
-            -- Traverse: Shop > Shop > Content > List > Codes > CodeRedeem
-            local inner=shop:FindFirstChild("Shop")
-            if inner then
-                local content=inner:FindFirstChild("Content")
-                if content then
-                    local list=content:FindFirstChild("List")
-                    if list then
-                        local codes=list:FindFirstChild("Codes")
-                        if codes then
-                            local codeRedeem=codes:FindFirstChild("CodeRedeem")
-                            if codeRedeem then
-                                box=codeRedeem:FindFirstChild("TextBox")
-                                -- Cari Submit button di CodeRedeem atau parent-nya
-                                for _,obj in ipairs(codeRedeem:GetDescendants()) do
-                                    if obj:IsA("TextButton") then
-                                        local tx=(obj.Text or ""):lower()
-                                        if tx:find("submit") or tx:find("redeem") then
-                                            btn=obj
-                                            break
-                                        end
-                                    end
-                                end
-                                -- Kalau nggak ada di dalam, cari di sibling
-                                if not btn then
-                                    for _,obj in ipairs(codes:GetChildren()) do
-                                        if obj:IsA("TextButton") or obj:IsA("Frame") then
-                                            local tx=(obj.Text or ""):lower()
-                                            if tx:find("submit") then btn=obj break end
-                                            -- Cek children
-                                            for _,child in ipairs(obj:GetDescendants()) do
-                                                if child:IsA("TextButton") then
-                                                    local ctx=(child.Text or ""):lower()
-                                                    if ctx:find("submit") then btn=child break end
-                                                end
-                                            end
-                                        end
-                                    end
-                                end
+        if not shop then return end
+        local inner=shop:FindFirstChild("Shop")
+        if not inner then return end
+        local content=inner:FindFirstChild("Content")
+        if not content then return end
+        local list=content:FindFirstChild("List")
+        if not list then return end
+        for _,section in ipairs(list:GetChildren()) do
+            local frame=section:FindFirstChild("Frame")
+            if frame then
+                local cr=frame:FindFirstChild("CodeRedeem")
+                if cr then
+                    box=cr:FindFirstChild("TextBox") or cr:FindFirstChildOfClass("TextBox")
+                    -- Cari Buy button di Frame
+                    btn=frame:FindFirstChild("Buy")
+                    if not btn then
+                        for _,obj in ipairs(frame:GetChildren()) do
+                            if obj:IsA("ImageButton") or obj:IsA("TextButton") then
+                                btn=obj
                             end
                         end
                     end
+                    if box then break end
                 end
             end
         end
     end)
 
-    -- FALLBACK 1: FindFirstChild recursive di semua CodeRedeem
-    if not box then
-        pcall(function()
-            local codeRedeem=PlayerGui:FindFirstChild("CodeRedeem",true)
-            if codeRedeem then
-                box=codeRedeem:FindFirstChild("TextBox")
-                    or codeRedeem:FindFirstChildOfClass("TextBox")
-                for _,obj in ipairs(codeRedeem:GetDescendants()) do
-                    if obj:IsA("TextButton") then
-                        local tx=(obj.Text or ""):lower()
-                        if tx:find("submit") or tx:find("redeem") then btn=obj break end
-                    end
-                end
-            end
-        end)
-    end
-
-    -- FALLBACK 2: Scan semua TextBox
+    -- FALLBACK
     if not box then
         for _,obj in ipairs(PlayerGui:GetDescendants()) do
             if obj:IsA("TextBox") and not box then
@@ -430,24 +394,20 @@ findCodeUI=function()
                 if ph:find("code") or ph:find("here") or par:find("code") or par:find("redeem") then
                     local isOurs=false
                     local p=obj.Parent
-                    while p do
-                        if p.Name=="EclipseHub" then isOurs=true break end
-                        p=p.Parent
-                    end
+                    while p do if p.Name=="EclipseHub" then isOurs=true break end p=p.Parent end
                     if not isOurs then box=obj end
                 end
             end
-            if (obj:IsA("TextButton") or obj:IsA("GuiButton")) and not btn then
-                local tx=(obj.Text or ""):lower()
+            if not btn then
+                local nm=(obj.Name or ""):lower()
                 local par=(obj.Parent and obj.Parent.Name or ""):lower()
-                if tx:find("submit") or par:find("redeem") then
-                    local isOurs=false
-                    local p=obj.Parent
-                    while p do
-                        if p.Name=="EclipseHub" then isOurs=true break end
-                        p=p.Parent
+                if nm=="buy" or nm=="submit" or nm=="redeem" then
+                    if par:find("frame") or par:find("code") or par:find("redeem") then
+                        local isOurs=false
+                        local p=obj.Parent
+                        while p do if p.Name=="EclipseHub" then isOurs=true break end p=p.Parent end
+                        if not isOurs then btn=obj end
                     end
-                    if not isOurs then btn=obj end
                 end
             end
             if box and btn then break end
@@ -510,7 +470,8 @@ local function getRedeemRemote()
 end
 
 ----------------------------------------------------------------
--- CORE: SUBMIT
+-- CORE: SUBMIT v2.8.3
+-- UI Primary + Activated:Fire() untuk ImageButton
 ----------------------------------------------------------------
 submitCode=function(code)
     if not code or code=="" then return end
@@ -521,6 +482,7 @@ submitCode=function(code)
     State.redeemed=State.redeemed+1
     setStats()
 
+    -- PRIMARY: UI ketik + klik Buy (ImageButton)
     task.spawn(function()
         local box,btn=autoOpenCodePanel()
         if box then
@@ -529,28 +491,33 @@ submitCode=function(code)
                 box.Text=""
                 task.wait(0.08)
             end)
+            -- Ketik karakter per karakter
             for i=1,#code do
                 pcall(function() box.Text=code:sub(1,i) end)
                 task.wait(0.04)
             end
             pcall(function() box.FocusLost:Fire(true) end)
             task.wait(0.15)
+
             if btn then
                 pcall(function()
                     btn.MouseButton1Down:Fire()
                     task.wait(0.08)
                     btn.MouseButton1Up:Fire()
                     btn.MouseButton1Click:Fire()
+                    -- ImageButton pakai Activated
+                    btn.Activated:Fire()
                 end)
                 pushLog("UI Submit: "..code,Theme.Good)
             else
-                pushLog("Submit button not found",Theme.Bad)
+                pushLog("Buy button not found",Theme.Bad)
             end
         else
             pushLog("Panel belum dibuka!",Theme.Bad)
         end
     end)
 
+    -- BACKUP: Remote SEKALI setelah 1.5 detik
     task.spawn(function()
         task.wait(1.5)
         local remote=getRedeemRemote()
@@ -563,6 +530,7 @@ submitCode=function(code)
         end
     end)
 
+    -- Retype kalau ditolak
     if State.retype then
         task.delay(3,function()
             for _,obj in ipairs(PlayerGui:GetDescendants()) do
@@ -841,7 +809,7 @@ task.spawn(function()
     pushLog(remote and "Remote: "..remote:GetFullName() or "Remote not found",remote and Theme.Good or Theme.Bad)
 end)
 
-pushLog("EclipseHub v2.8.2 loaded",Theme.AccentSoft)
-pushLog("Hardcode: Shop.Codes.CodeRedeem.TextBox",Theme.Good)
+pushLog("EclipseHub v2.8.3 loaded",Theme.AccentSoft)
+pushLog("Fix: ImageButton Buy + Activated:Fire()",Theme.Good)
 pushLog("Buka panel CODES — tunggu reminder hijau!",Theme.Gold)
 pushLog("Waiting for admin...",Theme.Sub)
