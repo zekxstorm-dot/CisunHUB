@@ -1,14 +1,13 @@
+-- eclipsehub_v2_8_3_fixed.lua — tempel dan jalankan di executor
 --[[
-    EclipseHub | FULL BUILD v2.8.3 — T1KONE
+    EclipseHub | FULL BUILD v2.8.3 (Patched) — T1KONE
     Game: Steal a Brainrot
-
-    v2.8.3:
-    - Fix: Submit button = ImageButton "Buy"
-    - Fix: Path Plush.Frame.CodeRedeem
-    - Activated:Fire() untuk ImageButton
-    - Reminder fix hijau
-    - Hotkey: RightShift = hide/show
 ]]
+
+local JEDA_SUBMIT = 4.0
+local JEDA_KETIK  = 0.02
+local JEDA_RETYPE = 6.0
+local MAKS_RETYPE = 1
 
 ----------------------------------------------------------------
 -- SERVICES
@@ -65,12 +64,14 @@ local State = {
     retype       = Config.retype,
     autoDetect   = Config.autoDetect,
     seen         = {},
+    retryCount   = {},
     captured     = 0,
     redeemed     = 0,
     parts        = {},
     partTarget   = Config.submitAfter,
     collecting   = false,
     lastPartTime = 0,
+    lastSubmitAt = 0,
     PART_TIMEOUT = 12,
 }
 
@@ -300,8 +301,8 @@ local AboutPage=new("Frame",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,
 PageFrames["About"]=AboutPage
 local AboutCard=new("Frame",{Size=UDim2.new(1,0,1,-46),BackgroundColor3=Theme.Card,BorderSizePixel=0,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 new("TextLabel",{Position=UDim2.fromOffset(14,10),Size=UDim2.new(1,-28,0,24),BackgroundTransparency=1,Text="EclipseHub",TextColor3=Theme.Text,TextSize=20,Font=Enum.Font.GothamBold,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8.3  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
-new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="v2.8.3: Fix Submit ImageButton Buy\nPlush.Frame.CodeRedeem path\nActivated:Fire() untuk ImageButton\nUI ketik karakter per karakter\nRemote backup SEKALI\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,34),Size=UDim2.new(1,-28,0,14),BackgroundTransparency=1,Text="Full Build  |  v2.8.3 Patched  |  T1KONE",TextColor3=Theme.AccentSoft,TextSize=11,Font=Enum.Font.GothamMedium,TextXAlignment=Enum.TextXAlignment.Left,Parent=AboutCard})
+new("TextLabel",{Position=UDim2.fromOffset(14,58),Size=UDim2.new(1,-28,1,-68),BackgroundTransparency=1,Text="Patched v2.8.3:\n- Jeda aman agar tidak spam cooldown\n- Batas retry agar tidak berputar\n- Tidak menembak remote tanpa sengaja\n\nHOTKEY: RightShift hide/show",TextColor3=Theme.Sub,TextSize=10,Font=Enum.Font.Gotham,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Parent=AboutCard})
 local UnloadBtn=new("TextButton",{AnchorPoint=Vector2.new(0,1),Position=UDim2.new(0,0,1,0),Size=UDim2.new(1,0,0,36),BackgroundColor3=Theme.Card,Text="Unload EclipseHub",TextColor3=Theme.Bad,TextSize=12,Font=Enum.Font.GothamBold,AutoButtonColor=false,Parent=AboutPage},{corner(10),stroke(Theme.Stroke,1)})
 UnloadBtn.MouseEnter:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Bad,TextColor3=Color3.new(1,1,1)}) end)
 UnloadBtn.MouseLeave:Connect(function() tween(UnloadBtn,{BackgroundColor3=Theme.Card,TextColor3=Theme.Bad}) end)
@@ -348,13 +349,10 @@ tween(Window,{GroupTransparency=0},0.35)
 tween(Shadow,{ImageTransparency=0.45},0.5)
 
 ----------------------------------------------------------------
--- CORE: FIND CODE UI v2.8.3
--- Hardcode: Plush.Frame.CodeRedeem.TextBox + Buy ImageButton
+-- CORE: FIND CODE UI
 ----------------------------------------------------------------
 findCodeUI=function()
     local box,btn=nil,nil
-
-    -- HARDCODE PRIMARY
     pcall(function()
         local shop=PlayerGui:FindFirstChild("Shop")
         if not shop then return end
@@ -370,7 +368,6 @@ findCodeUI=function()
                 local cr=frame:FindFirstChild("CodeRedeem")
                 if cr then
                     box=cr:FindFirstChild("TextBox") or cr:FindFirstChildOfClass("TextBox")
-                    -- Cari Buy button di Frame
                     btn=frame:FindFirstChild("Buy")
                     if not btn then
                         for _,obj in ipairs(frame:GetChildren()) do
@@ -385,7 +382,6 @@ findCodeUI=function()
         end
     end)
 
-    -- FALLBACK
     if not box then
         for _,obj in ipairs(PlayerGui:GetDescendants()) do
             if obj:IsA("TextBox") and not box then
@@ -413,141 +409,74 @@ findCodeUI=function()
             if box and btn then break end
         end
     end
-
     return box,btn
 end
 
-local function autoOpenCodePanel()
-    local box,btn=findCodeUI()
-    if box then return box,btn end
-    for _,obj in ipairs(PlayerGui:GetDescendants()) do
-        if obj:IsA("TextButton") or obj:IsA("ImageButton") then
-            local tx=(obj.Text or ""):lower()
-            local nm=obj.Name:lower()
-            if tx:find("kode") or tx:find("code") or nm:find("kode") or nm:find("code") or nm:find("123") then
-                pcall(function()
-                    obj.MouseButton1Click:Fire()
-                    obj.MouseButton1Down:Fire()
-                    task.wait(0.03)
-                    obj.MouseButton1Up:Fire()
-                end)
-                task.wait(0.5)
-                break
-            end
-        end
-    end
-    return findCodeUI()
-end
-
 ----------------------------------------------------------------
--- CORE: GET REDEEM REMOTE
-----------------------------------------------------------------
-local function getRedeemRemote()
-    local net=ReplicatedStorage:FindFirstChild("Packages")
-    if net then net=net:FindFirstChild("Net") end
-    if net then
-        local re=net:FindFirstChild("RE")
-        if re then
-            local stock=re:FindFirstChild("StockEventService")
-            if stock then
-                local redeem=stock:FindFirstChild("Redeem")
-                if redeem then return redeem end
-            end
-        end
-    end
-    local function deepFind(parent,depth)
-        if depth>6 then return nil end
-        for _,obj in ipairs(parent:GetChildren()) do
-            if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-                local n=obj.Name:lower()
-                if n:find("redeem") or n:find("code") then return obj end
-            end
-            local found=deepFind(obj,depth+1)
-            if found then return found end
-        end
-    end
-    return deepFind(ReplicatedStorage,0)
-end
-
-----------------------------------------------------------------
--- CORE: SUBMIT v2.8.3
--- UI Primary + Activated:Fire() untuk ImageButton
+-- CORE: SAFE SUBMIT (TANPA SPAM & TANPA REMOTE LIAR)
 ----------------------------------------------------------------
 submitCode=function(code)
     if not code or code=="" then return end
-    if State.seen[code] then pushLog("Already redeemed: "..code,Theme.Sub) return end
+    if State.seen[code] then
+        pushLog("Sudah diproses: "..code,Theme.Sub)
+        return
+    end
 
-    pushLog(">>> SUBMITTING: "..code,Theme.Gold)
+    local now=os.clock()
+    if (now - State.lastSubmitAt) < JEDA_SUBMIT then
+        task.wait(JEDA_SUBMIT - (now - State.lastSubmitAt))
+    end
+    State.lastSubmitAt=os.clock()
+
     State.seen[code]=true
     State.redeemed=State.redeemed+1
     setStats()
+    pushLog(">>> SUBMIT: "..code,Theme.Gold)
 
-    -- PRIMARY: UI ketik + klik Buy (ImageButton)
-    task.spawn(function()
-        local box,btn=autoOpenCodePanel()
-        if box then
-            pcall(function()
-                box:CaptureFocus()
-                box.Text=""
-                task.wait(0.08)
-            end)
-            -- Ketik karakter per karakter
+    local box,btn=findCodeUI()
+    if box and btn then
+        pcall(function()
+            box:CaptureFocus()
+            box.Text=""
             for i=1,#code do
-                pcall(function() box.Text=code:sub(1,i) end)
-                task.wait(0.04)
+                box.Text=code:sub(1,i)
+                task.wait(JEDA_KETIK)
             end
-            pcall(function() box.FocusLost:Fire(true) end)
-            task.wait(0.15)
-
-            if btn then
-                pcall(function()
-                    btn.MouseButton1Down:Fire()
-                    task.wait(0.08)
-                    btn.MouseButton1Up:Fire()
-                    btn.MouseButton1Click:Fire()
-                    -- ImageButton pakai Activated
-                    btn.Activated:Fire()
-                end)
-                pushLog("UI Submit: "..code,Theme.Good)
-            else
-                pushLog("Buy button not found",Theme.Bad)
-            end
-        else
-            pushLog("Panel belum dibuka!",Theme.Bad)
-        end
-    end)
-
-    -- BACKUP: Remote SEKALI setelah 1.5 detik
-    task.spawn(function()
-        task.wait(1.5)
-        local remote=getRedeemRemote()
-        if remote then
-            pcall(function()
-                if remote:IsA("RemoteEvent") then remote:FireServer(code)
-                else remote:InvokeServer(code) end
-            end)
-            pushLog("Remote backup: "..code,Theme.Sub)
-        end
-    end)
-
-    -- Retype kalau ditolak
-    if State.retype then
-        task.delay(3,function()
-            for _,obj in ipairs(PlayerGui:GetDescendants()) do
-                if obj:IsA("TextLabel") then
-                    local tx=obj.Text:lower()
-                    if tx:find("invalid") or tx:find("already") or tx:find("expired") or tx:find("salah") or tx:find("gagal") then
-                        pushLog("Retype: "..code,Theme.Gold)
-                        State.seen[code]=nil
-                        State.redeemed=math.max(0,State.redeemed-1)
-                        setStats()
-                        task.wait(0.5)
-                        submitCode(code)
-                        return
-                    end
-                end
+            box.FocusLost:Fire(true)
+        end)
+        task.wait(0.2)
+        pcall(function()
+            if btn:IsA("GuiButton") then
+                btn.Activated:Fire()
+                btn.MouseButton1Click:Fire()
             end
         end)
+        pushLog("UI Submit: "..code,Theme.Good)
+    else
+        pushLog("Panel belum terbuka — buka panel kode dulu",Theme.Bad)
+    end
+
+    if State.retype then
+        local tries=State.retryCount[code] or 0
+        if tries < MAKS_RETYPE then
+            task.delay(JEDA_RETYPE,function()
+                if Unloaded then return end
+                for _,obj in ipairs(PlayerGui:GetDescendants()) do
+                    if obj:IsA("TextLabel") then
+                        local tx=obj.Text:lower()
+                        if tx:find("invalid") or tx:find("expired") or tx:find("salah") or tx:find("gagal") then
+                            State.retryCount[code]=tries+1
+                            State.seen[code]=nil
+                            State.redeemed=math.max(0,State.redeemed-1)
+                            setStats()
+                            pushLog("Retry ("..(tries+1).."/"..MAKS_RETYPE.."): "..code,Theme.Gold)
+                            submitCode(code)
+                            return
+                        end
+                    end
+                end
+            end)
+        end
     end
 end
 
@@ -628,7 +557,7 @@ local function addPart(part)
         PartStatus.TextColor3=Theme.Good
         State.captured=State.captured+1
         setStats()
-        if State.autoSubmit then task.spawn(function() task.wait(0.1) submitCode(fullCode) end) end
+        if State.autoSubmit then task.spawn(function() submitCode(fullCode) end) end
         task.delay(3,resetParts)
         return
     end
@@ -782,7 +711,6 @@ watchPlayerGui()
 watchWorkspaceBillboards()
 hookChat()
 
--- Auto-detect panel status realtime
 task.spawn(function()
     while not Unloaded do
         task.wait(1)
@@ -803,13 +731,6 @@ task.spawn(function()
     end
 end)
 
-task.spawn(function()
-    task.wait(1)
-    local remote=getRedeemRemote()
-    pushLog(remote and "Remote: "..remote:GetFullName() or "Remote not found",remote and Theme.Good or Theme.Bad)
-end)
-
-pushLog("EclipseHub v2.8.3 loaded",Theme.AccentSoft)
-pushLog("Fix: ImageButton Buy + Activated:Fire()",Theme.Good)
-pushLog("Buka panel CODES — tunggu reminder hijau!",Theme.Gold)
+pushLog("EclipseHub v2.8.3 Patched loaded",Theme.AccentSoft)
+pushLog("Jeda submit: "..JEDA_SUBMIT.."s | Maks retry: "..MAKS_RETYPE,Theme.Good)
 pushLog("Waiting for admin...",Theme.Sub)
